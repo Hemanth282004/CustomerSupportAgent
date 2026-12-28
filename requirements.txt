@@ -1,0 +1,31 @@
+# Core AI agent
+deepagents==0.7.58
+langgraph==1.3.6
+langgraph-checkpoint-sqlite==3.2.0
+langchain-core==1.9.7
+langchain-google-genai==4.6.1
+
+# LLM integrations
+google-genai==3.12.0
+litellm==1.115.1
+
+# RAG and vector search
+faiss-cpu==1.16.1
+numpy==2.5.5
+
+# MCP
+mcp==2.4.1
+mcp-types==2.4.1
+
+# Gmail approval integration
+google-api-python-client==2.204.1
+google-auth-httplib2==0.4.4
+google-auth-oauthlib==1.6.0
+
+# Evaluation and tracing
+ragas==0.4.4
+langsmith==0.18.3
+
+# Configuration and testing
+python-dotenv==1.2.4
+pytest==9.2.0

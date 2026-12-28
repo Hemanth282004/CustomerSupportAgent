@@ -1,0 +1,29 @@
+# Virtual environment
+.venv/
+.venv_test/
+venv/
+.env.local
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Credentials
+credentials.json
+token.json
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Pytest cache
+.pytest_cache/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
