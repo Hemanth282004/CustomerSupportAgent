@@ -196,3 +196,7 @@ Refund execution is simulated in this project. No real payment transactions are 
 ## Disclaimer
 
 This project is developed for educational and engineering demonstration purposes. It uses simulated customer orders and refund operations.
+
+## Git Version Control
+
+This project is maintained using Git and GitHub for version control.
