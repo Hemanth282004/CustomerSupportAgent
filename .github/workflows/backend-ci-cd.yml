@@ -1,0 +1,63 @@
+
+name: Backend CI-CD
+
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - 'api/**'
+      - 'src/**'
+      - 'requirements-lock.txt'
+      - 'Dockerfile'
+      - '.dockerignore'
+      - '.github/workflows/backend-ci-cd.yml'
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Check Python syntax
+        run: python -m compileall -q api src
+
+      - name: Login to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Build Docker image
+        run: |
+          docker build -t hem282004/customer-support-api:${{ github.sha }} .
+
+      - name: Push Docker image
+        run: |
+          docker push hem282004/customer-support-api:${{ github.sha }}
+
+      - name: Login to Azure using OIDC
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Update Azure Container App
+        run: |
+          az extension add --name containerapp --upgrade
+          az containerapp update \
+            --name customer-support-api \
+            --resource-group rg-customer-support-prod \
+            --image hem282004/customer-support-api:${{ github.sha }}
