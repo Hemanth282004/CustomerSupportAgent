@@ -3,6 +3,7 @@
 .venv_test/
 venv/
 .env.local
+.venv*/
 
 # Environment variables
 .env
@@ -27,3 +28,14 @@ __pycache__/
 
 # Jupyter checkpoints
 .ipynb_checkpoints/
+
+# Frontend dependencies and build output
+frontend/node_modules/
+frontend/dist/
+
+# IDE settings
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db

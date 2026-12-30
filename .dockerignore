@@ -1,0 +1,35 @@
+# Python environment and cache
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+credentials.json
+token.json
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Git and development files
+.git/
+.gitignore
+.vscode/
+
+# Testing and experiments
+tests/
+evaluation/
+experiments/
+screenshots/
+
+# Node dependencies and build output
+frontend/node_modules/
+frontend/dist/
+
+# Documentation not needed in the image
+README.md
